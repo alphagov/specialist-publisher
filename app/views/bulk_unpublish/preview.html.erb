@@ -11,11 +11,13 @@
     <%= render "govuk_publishing_components/components/table", {
       head: [
         { text: "Base path" },
+        { text: "Locale" },
         { text: "Change" },
       ],
       rows: @changes.map do |change|
         [
           { text: change[:base_path] },
+          { text: change[:locale] },
           { text: change[:action] },
         ]
       end,

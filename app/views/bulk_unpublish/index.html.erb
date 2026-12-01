@@ -53,20 +53,22 @@
     <h2 class="govuk-heading-m">Guidance</h2>
 
     <p class="govuk-body">
-      The CSV needs a header row with exactly these two columns. Every document
-      must belong to the document type you chose above, and only English
-      documents can be unpublished here.
+      The CSV needs a header row with the base_path and alternative_path
+      columns and an optional locale column. Every document must belong to
+      the document type you chose above.
     </p>
 
     <%= render "govuk_publishing_components/components/table", {
       head: [
         { text: "base_path" },
         { text: "alternative_path" },
+        { text: "locale" },
       ],
       rows: [
         [
           { text: "The path of the document to unpublish, starting with the document type's finder path. Example: /cma-cases/some-case" },
           { text: "Optional. The path to redirect the document to. Leave it empty to mark the document as gone instead. Example: /government/organisations/competition-and-markets-authority" },
+          { text: "Optional. The locale of the translation at that base path. Leave it empty or don't include the column to use the default locale (English). Example: cy" },
         ],
       ],
     } %>
