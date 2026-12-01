@@ -21,11 +21,14 @@ link is hidden from everyone else.
 A row with an `alternative_path` is redirected to that path. A row without one
 is marked as gone. This matches unpublishing a single document through the UI.
 
+An optional `locale` column picks the translation to unpublish, and defaults to
+English when it is empty or left out. The worker skips any row whose translation
+lives at a different base path from the one given, so a mismatched base path and
+locale cannot unpublish the wrong translation.
+
 ## Limitations
 
 - Each run covers one document type, because every base path is checked against
   that document type's finder path.
-- Only English documents can be unpublished. Use the rake task for any other
-  locale.
 - There is no report when the run finishes. Progress and any failed rows are
   written to the application logs, and failures are sent to Sentry.

@@ -3,8 +3,9 @@ require "services"
 
 class BulkDocumentUnpublisher
   REQUIRED_HEADERS = %w[base_path alternative_path].freeze
+  OPTIONAL_HEADERS = %w[locale].freeze
   VALID_PATH = %r{\A/[/.a-zA-Z0-9-]+\z}
-  LOCALE = "en".freeze
+  DEFAULT_LOCALE = "en".freeze
 
   attr_reader :errors, :rows
 
@@ -51,7 +52,7 @@ class BulkDocumentUnpublisher
                  "Unpublish"
                end
 
-      { base_path: row[:base_path], action: }
+      { base_path: row[:base_path], locale: row[:locale], action: }
     end
   end
 
@@ -72,9 +73,13 @@ private
 
   def headers_valid?(table)
     detected = table.headers.compact.map(&:strip)
-    return true if detected.sort == REQUIRED_HEADERS.sort
+    @header_count = detected.count
 
-    errors << "Expected the following headers: #{REQUIRED_HEADERS.join(', ')}. Detected: #{detected.join(', ')}"
+    missing = REQUIRED_HEADERS - detected
+    unexpected = detected - REQUIRED_HEADERS - OPTIONAL_HEADERS
+    return true if missing.empty? && unexpected.empty? && detected.uniq == detected
+
+    errors << "Expected the following headers: #{REQUIRED_HEADERS.join(', ')} and optionally #{OPTIONAL_HEADERS.join(', ')}. Detected: #{detected.join(', ')}"
     false
   end
 
@@ -91,13 +96,14 @@ private
   end
 
   def validate_row(row, line_number)
-    if row.fields.count > REQUIRED_HEADERS.count
-      errors << "Row #{line_number}: expected #{REQUIRED_HEADERS.count} fields but found #{row.fields.count}"
+    if row.fields.count > @header_count
+      errors << "Row #{line_number}: expected #{@header_count} fields but found #{row.fields.count}"
       return nil
     end
 
     base_path = row["base_path"].to_s.strip.presence
     alternative_path = row["alternative_path"].to_s.strip.presence
+    locale = row["locale"].to_s.strip.presence || DEFAULT_LOCALE
 
     if base_path.nil?
       errors << "Row #{line_number}: enter a base path"
@@ -114,7 +120,7 @@ private
       return nil
     end
 
-    { base_path:, alternative_path: }
+    { base_path:, alternative_path:, locale: }
   end
 
   def duplicate_base_paths(candidates)
@@ -142,7 +148,13 @@ private
   end
 
   def unpublish(row)
-    document = @format.find(row[:content_id], LOCALE)
+    document = @format.find(row[:content_id], row[:locale])
+
+    if document.base_path != row[:base_path]
+      Rails.logger.error("Bulk unpublishing skipped #{row[:base_path]}: the #{row[:locale]} translation is at #{document.base_path}")
+      return false
+    end
+
     document.unpublish(row[:alternative_path])
   rescue DocumentFinder::RecordNotFound, DocumentFinder::TypeMismatchError, GdsApi::HTTPErrorResponse => e
     Rails.logger.error("Bulk unpublishing failed for #{row[:base_path]}: #{e.message}")

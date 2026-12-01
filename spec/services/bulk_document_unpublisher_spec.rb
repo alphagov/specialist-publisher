@@ -23,9 +23,21 @@ RSpec.describe BulkDocumentUnpublisher do
       expect(subject.errors).to be_empty
       expect(subject).to be_valid
       expect(subject.rows).to eq([
-        { base_path: "/cma-cases/one", alternative_path: "/somewhere-else", content_id: "11111111-1111-1111-1111-111111111111" },
-        { base_path: "/cma-cases/two", alternative_path: nil, content_id: "22222222-2222-2222-2222-222222222222" },
+        { base_path: "/cma-cases/one", alternative_path: "/somewhere-else", locale: "en", content_id: "11111111-1111-1111-1111-111111111111" },
+        { base_path: "/cma-cases/two", alternative_path: nil, locale: "en", content_id: "22222222-2222-2222-2222-222222222222" },
       ])
+    end
+
+    it "accepts an optional locale column, defaulting blank locales to English" do
+      stub_publishing_api_has_lookups(
+        "/cma-cases/one.cy" => "11111111-1111-1111-1111-111111111111",
+        "/cma-cases/two" => "22222222-2222-2222-2222-222222222222",
+      )
+
+      subject = unpublisher("base_path,alternative_path,locale\n/cma-cases/one.cy,,cy\n/cma-cases/two,,")
+
+      expect(subject.errors).to be_empty
+      expect(subject.rows.map { |row| row[:locale] }).to eq(%w[cy en])
     end
 
     it "rejects a blank CSV" do
@@ -42,7 +54,7 @@ RSpec.describe BulkDocumentUnpublisher do
       subject = unpublisher("content_id,locale\n1234,en")
 
       expect(subject.errors).to eq([
-        "Expected the following headers: base_path, alternative_path. Detected: content_id, locale",
+        "Expected the following headers: base_path, alternative_path and optionally locale. Detected: content_id, locale",
       ])
     end
 
@@ -57,6 +69,10 @@ RSpec.describe BulkDocumentUnpublisher do
     it "rejects a row with more fields than there are headers" do
       expect(unpublisher(csv("/cma-cases/one,/somewhere-else,extra")).errors).to eq([
         "Row 2: expected 2 fields but found 3",
+      ])
+
+      expect(unpublisher("base_path,alternative_path,locale\n/cma-cases/one,,en,extra").errors).to eq([
+        "Row 2: expected 3 fields but found 4",
       ])
     end
 
@@ -132,15 +148,15 @@ RSpec.describe BulkDocumentUnpublisher do
       subject = unpublisher(csv("/cma-cases/one,/somewhere-else", "/cma-cases/two,"))
 
       expect(subject.summarise_changes).to eq([
-        { base_path: "/cma-cases/one", action: "Unpublish and redirect to /somewhere-else" },
-        { base_path: "/cma-cases/two", action: "Unpublish" },
+        { base_path: "/cma-cases/one", locale: "en", action: "Unpublish and redirect to /somewhere-else" },
+        { base_path: "/cma-cases/two", locale: "en", action: "Unpublish" },
       ])
     end
   end
 
   describe "#call" do
-    let(:first_document) { instance_double(CmaCase, unpublish: true) }
-    let(:second_document) { instance_double(CmaCase, unpublish: true) }
+    let(:first_document) { instance_double(CmaCase, base_path: "/cma-cases/one", unpublish: true) }
+    let(:second_document) { instance_double(CmaCase, base_path: "/cma-cases/two", unpublish: true) }
 
     before do
       stub_publishing_api_has_lookups(
@@ -177,6 +193,28 @@ RSpec.describe BulkDocumentUnpublisher do
       subject = unpublisher(csv("/cma-cases/one,", "/cma-cases/two,"))
 
       expect(subject.call).to eq(["/cma-cases/one"])
+      expect(second_document).to have_received(:unpublish)
+    end
+
+    it "fetches the translation named in the locale column" do
+      welsh_document = instance_double(CmaCase, base_path: "/cma-cases/one.cy", unpublish: true)
+      stub_publishing_api_has_lookups("/cma-cases/one.cy" => "11111111-1111-1111-1111-111111111111")
+      allow(CmaCase).to receive(:find).with("11111111-1111-1111-1111-111111111111", "cy").and_return(welsh_document)
+
+      subject = unpublisher("base_path,alternative_path,locale\n/cma-cases/one.cy,,cy")
+
+      expect(subject.call).to be_empty
+      expect(welsh_document).to have_received(:unpublish).with(nil)
+    end
+
+    it "does not unpublish a translation whose base path differs from the row" do
+      welsh_document = instance_double(CmaCase, base_path: "/cma-cases/one.cy", unpublish: true)
+      allow(CmaCase).to receive(:find).with("11111111-1111-1111-1111-111111111111", "cy").and_return(welsh_document)
+
+      subject = unpublisher("base_path,alternative_path,locale\n/cma-cases/one,,cy\n/cma-cases/two,,en")
+
+      expect(subject.call).to eq(["/cma-cases/one"])
+      expect(welsh_document).not_to have_received(:unpublish)
       expect(second_document).to have_received(:unpublish)
     end
 
