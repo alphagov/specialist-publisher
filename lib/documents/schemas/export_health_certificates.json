@@ -74,6 +74,10 @@
           "value": "azerbaijan"
         },
         {
+          "label": "The Bahamas",
+          "value": "the-bahamas"
+        },
+        {
           "label": "Bahrain",
           "value": "bahrain"
         },
@@ -832,10 +836,6 @@
         {
           "label": "Thailand",
           "value": "thailand"
-        },
-        {
-          "label": "The Bahamas",
-          "value": "the-bahamas"
         },
         {
           "label": "Togo",
