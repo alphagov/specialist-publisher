@@ -4,9 +4,7 @@
   "description": "Find out how and why public sector organisations use AI and algorithmic tools for decision making.",
   "document_noun": "record",
   "document_title": "Algorithmic transparency record",
-  "editing_organisations": [
-    "c352c234-8083-47ec-8a4b-0edd45c31263"
-  ],
+  "editing_organisations": ["c352c234-8083-47ec-8a4b-0edd45c31263"],
   "email_filter_options": {
     "email_filter_by": "algorithmic_transparency_record_function"
   },
@@ -32,6 +30,10 @@
         {
           "label": "Department for Business and Trade",
           "value": "department-for-business-and-trade"
+        },
+        {
+          "label": "Department for Digital, Culture, Media and Sport",
+          "value": "department-for-digital-culture-media-and-sport"
         },
         {
           "label": "Department for Education",
@@ -525,9 +527,7 @@
     "c352c234-8083-47ec-8a4b-0edd45c31263",
     "af07d5a5-df63-4ddc-9383-6a666845ebe9"
   ],
-  "related": [
-    "9be2896c-2c32-4108-a465-e37ba16f6dd1"
-  ],
+  "related": ["9be2896c-2c32-4108-a465-e37ba16f6dd1"],
   "show_summaries": true,
   "show_metadata_block": true,
   "show_table_of_contents": true,
