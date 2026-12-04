@@ -153,8 +153,8 @@ GEM
     erb (6.0.7)
     erubi (1.13.1)
     execjs (2.10.1)
-    factory_bot (6.6.0)
-      activesupport (>= 6.1.0)
+    factory_bot (6.7.0)
+      activesupport (>= 7.0.0)
     faraday (2.15.1)
       faraday-net_http (>= 2.0, < 3.6)
       json
