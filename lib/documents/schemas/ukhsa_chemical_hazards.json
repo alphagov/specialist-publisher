@@ -49,6 +49,7 @@
       "key": "ukhsa_chemical_name",
       "name": "Chemical name",
       "preposition": "with chemical name",
+      "short_name": "Chemical name",
       "specialist_publisher_properties": {
         "select": "multiple",
         "validations": {
@@ -113,6 +114,7 @@
       "key": "ukhsa_product_category",
       "name": "Product category",
       "preposition": "with product category",
+      "short_name": "Product category",
       "specialist_publisher_properties": {
         "select": "multiple"
       },
