@@ -22,6 +22,20 @@ class FindersController < ApplicationController
   end
 
   def show
+    # Allow finders to be looked up by content id (e.g. from the GOV.UK
+    # browser extension), by redirecting to the canonical slug URL.
+    format_by_content_id = document_models.detect { |model| model.finder_schema.content_id == document_type_slug }
+    if format_by_content_id
+      skip_authorization
+      return redirect_to finder_path(format_by_content_id.admin_slug)
+    end
+
+    if current_format.nil?
+      skip_authorization
+      flash[:danger] = "The requested finder was not found"
+      return redirect_to finders_path
+    end
+
     authorize current_format
   end
 
