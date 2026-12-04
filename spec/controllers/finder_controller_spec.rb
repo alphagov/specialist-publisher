@@ -44,6 +44,19 @@ RSpec.describe FindersController, type: :controller do
       end
     end
 
+    it "redirects to the finder's slug URL when given the finder's content id" do
+      log_in_as_gds_editor
+      get :show, params: { document_type_slug: "581b4bba-e58f-4d07-8e0a-03c8c00165cc" }
+      assert_redirected_to finder_path("asylum-support-decisions")
+    end
+
+    it "redirects to the finders index with an error when the finder is not found" do
+      log_in_as_gds_editor
+      get :show, params: { document_type_slug: "not-a-finder" }
+      assert_redirected_to finders_path
+      expect(flash[:danger]).to eq("The requested finder was not found")
+    end
+
     it "denies access for a user without permission to access the finder" do
       log_in_as FactoryBot.create(:cma_editor)
       stub_publishing_api_has_content([], hash_including(document_type: Organisation.document_type))
