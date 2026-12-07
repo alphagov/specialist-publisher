@@ -234,6 +234,23 @@ FactoryBot.define do
     end
   end
 
+  factory :genuine_hmrc_contact, parent: :document do
+    base_path { "/check-genuine-hmrc-contacts/example-document" }
+    document_type { "genuine_hmrc_contact" }
+
+    transient do
+      default_metadata do
+        {
+          "genuine_hmrc_contact_method" => %w[email],
+          "genuine_hmrc_contact_topic" => %w[debt],
+          "genuine_hmrc_contact_language" => "english",
+          "genuine_hmrc_contact_start_date" => "2024-01-01",
+          "genuine_hmrc_contact_end_date" => "2026-12-07",
+        }
+      end
+    end
+  end
+
   factory :hmrc_contact, parent: :document do
     base_path { "/find-hmrc-contacts/example-document" }
     document_type { "hmrc_contact" }

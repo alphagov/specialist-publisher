@@ -1,0 +1,174 @@
+{
+  "base_path": "/check-genuine-hmrc-contacts",
+  "body_template": "## How we will contact you\r\n\r\nYou may receive:\r\n\r\n- [an email]\r\n- [a letter]\r\n- [a phone call]\r\n- [a text message]\r\n\r\n[If another organisation is contacting customers on behalf of HMRC, name the organisation here.]\r\n\r\n## What we will ask you to do\r\n\r\nWe may ask you to:\r\n\r\n- [action]\r\n- [action]\r\n- [action]\r\n\r\n[Explain whether taking part or responding is voluntary, if relevant.]\r\n\r\n## Information we may ask for\r\n\r\nWe may ask you for:\r\n\r\n- [information]\r\n- [information]\r\n\r\nWe will not ask you for:\r\n\r\n- [personal information]\r\n- [financial information]\r\n- [passwords, security codes or other sensitive information]\r\n\r\n## What to do next\r\n\r\n[Explain what the customer should do if the contact matches this description.]\r\n\r\n[Add links to relevant GOV.UK guidance or services where this helps the customer complete the action.]",
+  "content_id": "b24dbed2-b472-46a7-831d-9ab86d47762d",
+  "description": "Check recent emails, letters, phone calls, text messages, QR codes and other contacts from HMRC to help you decide if they are genuine or a scam.",
+  "document_noun": "contact",
+  "document_title": "Genuine HMRC contact",
+  "facets": [
+    {
+      "allowed_values": [
+        {
+          "label": "Email",
+          "value": "email"
+        },
+        {
+          "label": "Letter",
+          "value": "letter"
+        },
+        {
+          "label": "Phone call",
+          "value": "phone-call"
+        },
+        {
+          "label": "Text message",
+          "value": "text-message"
+        },
+        {
+          "label": "QR code",
+          "value": "qr-code"
+        },
+        {
+          "label": "Webchat",
+          "value": "webchat"
+        },
+        {
+          "label": "Social media",
+          "value": "social-media"
+        },
+        {
+          "label": "In-person visit",
+          "value": "in-person-visit"
+        }
+      ],
+      "display_as_result_metadata": true,
+      "filterable": true,
+      "key": "genuine_hmrc_contact_method",
+      "name": "Communication method",
+      "preposition": "by",
+      "short_name": "Method",
+      "specialist_publisher_properties": {
+        "select": "multiple",
+        "validations": {
+          "required": {}
+        }
+      },
+      "type": "text"
+    },
+    {
+      "allowed_values": [
+        {
+          "label": "Benefits and credits",
+          "value": "benefits-and-credits"
+        },
+        {
+          "label": "Compliance checks",
+          "value": "compliance-checks"
+        },
+        {
+          "label": "Customs and international trade",
+          "value": "customs-and-international-trade"
+        },
+        {
+          "label": "Debt",
+          "value": "debt"
+        },
+        {
+          "label": "Identity checks",
+          "value": "identity-checks"
+        },
+        {
+          "label": "Paying tax",
+          "value": "paying-tax"
+        },
+        {
+          "label": "Repayments and refunds",
+          "value": "repayments-and-refunds"
+        },
+        {
+          "label": "Research and surveys",
+          "value": "research-and-surveys"
+        },
+        {
+          "label": "Tax returns",
+          "value": "tax-returns"
+        }
+      ],
+      "display_as_result_metadata": true,
+      "filterable": true,
+      "key": "genuine_hmrc_contact_topic",
+      "name": "Topic",
+      "preposition": "about",
+      "short_name": "Topic",
+      "show_option_select_filter": true,
+      "specialist_publisher_properties": {
+        "select": "multiple",
+        "validations": {
+          "required": {}
+        }
+      },
+      "type": "text"
+    },
+    {
+      "allowed_values": [
+        {
+          "label": "English",
+          "value": "english"
+        },
+        {
+          "label": "Cymraeg",
+          "value": "cymraeg"
+        }
+      ],
+      "display_as_result_metadata": true,
+      "filterable": true,
+      "key": "genuine_hmrc_contact_language",
+      "name": "Contact Language",
+      "preposition": "in",
+      "short_name": "Language",
+      "specialist_publisher_properties": {
+        "select": "one",
+        "validations": {
+          "required": {}
+        }
+      },
+      "type": "text"
+    },
+    {
+      "display_as_result_metadata": true,
+      "filterable": true,
+      "key": "genuine_hmrc_contact_start_date",
+      "name": "Start date",
+      "preposition": "starting",
+      "short_name": "Start",
+      "type": "date"
+    },
+    {
+      "display_as_result_metadata": true,
+      "filterable": true,
+      "key": "genuine_hmrc_contact_end_date",
+      "name": "End date",
+      "preposition": "ending",
+      "short_name": "End",
+      "type": "date"
+    }
+  ],
+  "filter": {
+    "format": "genuine_hmrc_contact"
+  },
+  "index_documents_in_search_engines": true,
+  "name": "Check if a contact from HMRC is genuine",
+  "organisations": [
+    "6667cce2-e809-4e21-ae09-cb0bdc1ddda3"
+  ],
+  "related": [
+    "ea49758a-52a9-44b8-805b-00f6253c6150",
+    "95695aa7-67c3-474a-8e85-617a6d3687f5",
+    "4f5d1173-1634-4c3c-b341-28679d149cae"
+  ],
+  "show_metadata_block": true,
+  "show_summaries": true,
+  "show_table_of_contents": true,
+  "summary": "Check recent contacts from HMRC to help you decide if a suspicious email, phone call, text or letter could be a scam.",
+  "target_stack": "draft"
+}
