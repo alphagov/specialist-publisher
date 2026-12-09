@@ -86,7 +86,7 @@ In such cases, add your format to the [generic model test exception list](https:
 
 Search API needs copies of the schema very similar to the one in Specialist Publisher. See:
 
-- [CMA case schema](https://github.com/alphagov/search-api/blob/main/config/schema/elasticsearch_types/cma_case.json) (example)
+- [CMA case schema](https://github.com/alphagov/search-api/blob/main/config/schema/opensearch_types/cma_case.json) (example)
 - [field definitions](https://github.com/alphagov/search-api/blob/main/config/schema/field_definitions.json)
 
 You'll also need to add your document format to:
@@ -97,7 +97,7 @@ You'll also need to add your document format to:
 
 Finally, you'll need to add your custom fields to:
 
-- [elasticsearch_presenter.rb](https://github.com/alphagov/search-api/blob/main/lib/govuk_index/presenters/elasticsearch_presenter.rb)
+- [opensearch_presenter.rb](https://github.com/alphagov/search-api/blob/main/lib/govuk_index/presenters/opensearch_presenter.rb)
 - [specialist_presenter.rb](https://github.com/alphagov/search-api/blob/main/lib/govuk_index/presenters/specialist_presenter.rb)
 
 ### 4. Configure the email sign up page
@@ -218,8 +218,8 @@ We often receive requests to add new fields to a specialist document or to add n
    See [this](https://github.com/alphagov/specialist-publisher/pull/2847/commits/37fee332a721222c392f541a7f3b747d5d7a8c27) commit for an example.
 
 3. In `search-api`, add the new field in the following places (see [this](https://github.com/alphagov/search-api/pull/3043/commits/12eee8d6bab4e7606b4014684907f60574e713ba) commit for an example):
-   - the relevant schema in the [elasticsearch_types ](https://github.com/alphagov/search-api/tree/main/config/schema/elasticsearch_types)directory.
-   - the [elasticsearch_presenter](https://github.com/alphagov/search-api/blob/main/lib/govuk_index/presenters/elasticsearch_presenter.rb).
+   - the relevant schema in the [opensearch_types ](https://github.com/alphagov/search-api/tree/main/config/schema/opensearch_types)directory.
+   - the [opensearch_presenter](https://github.com/alphagov/search-api/blob/main/lib/govuk_index/presenters/opensearch_presenter.rb).
    - the [specialist_presenter](https://github.com/alphagov/search-api/blob/main/lib/govuk_index/presenters/specialist_presenter.rb).
    - the [field_definitions](https://github.com/alphagov/search-api/blob/main/config/schema/field_definitions.json) file.
 
@@ -254,8 +254,8 @@ NB: In order to remove a field, ensure no document are tagged with that field, o
    See removal of `key_reference` in [example commit](https://github.com/alphagov/specialist-publisher/pull/2942/commits/6b215cb8d02fdcee6d6e05d108f7e2cffca091c4).
 
 3. In `search-api`, remove the field from:
-    - The relevant schema in the [elasticsearch_types ](https://github.com/alphagov/search-api/tree/main/config/schema/elasticsearch_types)directory.
-    - The [elasticsearch_presenter](https://github.com/alphagov/search-api/blob/main/lib/govuk_index/presenters/elasticsearch_presenter.rb).
+    - The relevant schema in the [opensearch_types ](https://github.com/alphagov/search-api/tree/main/config/schema/opensearch_types)directory.
+    - The [opensearch_presenter](https://github.com/alphagov/search-api/blob/main/lib/govuk_index/presenters/opensearch_presenter.rb).
     - The [specialist_presenter](https://github.com/alphagov/search-api/blob/main/lib/govuk_index/presenters/specialist_presenter.rb).
     - The [field_definitions](https://github.com/alphagov/search-api/blob/main/config/schema/field_definitions.json) file.
 
@@ -319,7 +319,7 @@ Here's a breakdown of the different scenarios:
 
 1. Add new, change or delete facet options
 
-No mapping update or reindex necessary, because Elasticsearch does not have an allowlist of options. Any value works, as long as it is the correct type.
+No mapping update or reindex necessary, because Opensearch does not have an allowlist of options. Any value works, as long as it is the correct type.
 
 2. Add new facet
 
@@ -338,7 +338,7 @@ There's no actual need to change the field key. If you nonetheless want to chang
 - republish the finder
 - retag and republish all the content from Specialist Publisher with the new field.
 
-The Elasticsearch mapping for the old field would still exist, but it wouldn't be doing any harm.
+The Opensearch mapping for the old field would still exist, but it wouldn't be doing any harm.
 
 4. Change type of facet
 
@@ -346,9 +346,9 @@ To avoid a reindex, you can follow the same steps as for a field key change at 3
 
 5. Delete facet
 
-Remove config from Specialist Publisher and republish all content. The Elasticsearch mapping for the field would still exist, but it wouldn't be doing any harm.
+Remove config from Specialist Publisher and republish all content. The Opensearch mapping for the field would still exist, but it wouldn't be doing any harm.
 
-If you still want to reindex, follow the instructions [here](https://docs.publishing.service.gov.uk/manual/reindex-elasticsearch.html#how-to-reindex-an-elasticsearch-index). A full reindex takes around 30-45 minutes on Production, or 3-4 hours on Integration.
+If you still want to reindex, follow the instructions [here](https://docs.publishing.service.gov.uk/manual/reindex-opensearch.html#how-to-reindex-an-opensearch-index). A full reindex takes around 30-45 minutes on Production, or 3-4 hours on Integration.
 
 # Updating expansion rules for new finder-level fields
 
