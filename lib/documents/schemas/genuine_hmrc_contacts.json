@@ -169,6 +169,6 @@
   "show_metadata_block": true,
   "show_summaries": true,
   "show_table_of_contents": true,
-  "summary": "Check recent contacts from HMRC to help you decide if a suspicious email, phone call, text or letter could be a scam.",
+  "summary": "Use this tool to check if a recent contact from HM Revenue and Customs (HMRC) was genuine.\r\n\r\nNot every genuine HMRC communication is included in this list. Finding a similar contact does not necessarily mean the communication you received is genuine.\r\n\r\n##If you're unsure whether a contact is genuine\r\n\r\nIf you cannot find the contact you're looking for, or think it might be a scam:\r\n\r\n- [check how to recognise a tax scam](https://www.gov.uk/guidance/identify-hmrc-related-scam-phone-calls-emails-and-text-messages)\r\n- [report a suspicious email, text message or phone call](https://www.gov.uk/find-hmrc-contacts/report-suspicious-hmrc-emails-texts-social-media-accounts-and-phone-calls) to HMRC\r\n\r\nDo not click links, open attachments or share personal or financial information if you're unsure whether a communication is genuine.",
   "target_stack": "draft"
 }
